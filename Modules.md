@@ -1,1 +1,0 @@
-Content of this page are the list of modules in Ingrid App
