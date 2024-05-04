@@ -1,7 +1,7 @@
-Welcome to the Ingrid wiki!
+# Welcome to the Ingrid Knowledge Base!
 
-- [x] https://github.com/ardhagp/Ingrid/issues/1
 
+Here are some notes that usually use in this page.
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 
