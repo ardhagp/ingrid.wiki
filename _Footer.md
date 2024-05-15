@@ -1,1 +1,1 @@
-Ardha Gp | 2018 - Now
+[Wiki Home](https://github.com/ardhagp/Ingrid/wiki/01.-Home) | Ardha Gp | 2018 - Now
