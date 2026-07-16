@@ -1,3 +1,4 @@
+# INGRID INFRASTRUCTURE & FLOWCHART
 ```mermaid
 flowchart TD
 id1(🧑‍💻 Dev / Collaborator) -- Make changes --> id2(🐙 Github Repository)
@@ -28,4 +29,24 @@ id14(🦀 Aiven.io) -. Fetch Data .-> id202(📱 Ingrid FS)
 id202(📱 Ingrid FS) -. Store File .-> A@{ shape: cloud, label: "🔥 Backblaze"}
 A@{ shape: cloud, label: "🔥 Backblaze"} -. Fetch File .-> id202(📱 Ingrid FS)
 id202(📱 Ingrid FS) -. Open Ingrid FS In Mobile Browser .-> id13(👱 User)
+```
+
+# INGRID ROADMAP
+```mermaid
+gitGraph TB:
+branch "Ingrid .NET"
+commit id: "System Design"
+commit id: "Ingrid Cloud Services Setup and Integration"
+commit id: "Ingrid .NET Development"
+branch "Ingrid FS"
+commit id: "Ingrid FS Development"
+checkout "Ingrid .NET"
+commit id: "Build Packaging"
+checkout "Ingrid FS"
+commit id: "Publish Update"
+checkout "Ingrid .NET"
+commit id: "Distribution to Cloud Storage and Web Page"
+merge "Ingrid FS" id: "Setup User Database and Cloud Storage"
+commit id: "Trial and Demo"
+commit id: "Ready For Operational"
 ```
