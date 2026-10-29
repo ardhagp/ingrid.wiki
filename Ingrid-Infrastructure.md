@@ -68,33 +68,54 @@ commit id: "Ready For Operational"
 # Ingrid Database Table Structure
 ```mermaid
 erDiagram
+    sys_client ||--|{ man_company : has
+    sys_client{
+        client_id bigint_un_ai PK
+        client_name varchar(45)
+        client_code varchar(255)
+    }
     man_company ||--|{ man_department : has
     man_company{
-        company_id char(32) PK
+        company_id bigint_un_ai PK
         company_code varchar(10) 
         company_name varchar(255) 
         company_searchterm1 varchar(255) 
         company_searchterm2 varchar(255) 
-        company_description varchar(255) 
+        company_description varchar(255)
+        company_client bigint_un_ai
+        company_token char(32)
+        company_datecreated datetime
+        company_datelastmodified datetime
     }
+    sys_client ||--|{ man_department : has
     man_department{
-        department_id char(32) PK
-        department_company char(32) FK
+        department_id bigint_un_ai PK
+        department_company bigint FK
         department_code varchar(10) 
         department_name varchar(50) 
-        department_description varchar(255) 
+        department_description varchar(255)
+        department_client bigint_un_ai
+        department_token char(32)
+        department_datecreated datetime
+        department_datelastmodified datetime
     }
-    man_department||--|{ man_position : has
+    man_department ||--|{ man_position : has
+    sys_client ||--|{ man_position : has
     man_position{
-        position_id char(32) PK
-        position_department char(32) FK
+        position_id bigint_un_ai PK
+        position_department bigint FK
         position_code varchar(10)
         position_name varchar(50)
         position_description varchar(255)
+        position_client bigint_un_ai
+        position_token char(32)
+        position_datecreated datetime
+        position_datelastmodified datetime
     }
-    man_position||--|{ man_employee : assign
+    man_position ||--|{ man_employee : assign
+    sys_client ||--|{ man_employee : has
     man_employee {
-        employee_id char(32) PK
+        employee_id bigint_un_ai PK
         employee_personalidnumber varchar(16) 
         employee_fullname varchar(100) 
         employee_firstname varchar(50) 
@@ -105,19 +126,41 @@ erDiagram
         employee_address text 
         employee_number varchar(20) 
         employee_nickname varchar(5) 
-        employee_position char(32) FK
-        employee_grade int 
-        employee_contracttype char(32) FK
-        employee_active tinyint 
+        employee_position bigint FK
+        employee_employmenttype bigint FK 
+        employee_contracttype bigint FK
+        employee_active tinyint
+        employee_client bigint_un_ai
+        employee_token char(32)
+        employee_datecreated datetime
+        employee_datelastmodified datetime
     }
-    man_contracttype||--|{ man_employee : sign
+    man_contracttype ||--|{ man_employee : sign
+    sys_client ||--|{ man_contracttype : has
     man_contracttype{
-        contracttype_id char(32) PK
+        contracttype_id bigint_un_ai PK
         contracttype_code varchar(5) 
         contracttype_name varchar(50) 
-        contracttype_description varchar(255)     
+        contracttype_description varchar(255)
+        contracttype_client bigint_un_ai
+        contracttype_token char(32)
+        contracttype_datecreated datetime
+        contracttype_datelastmodified datetime
+    }
+    employee_employmenttype||--|{ man_employee : is
+    sys_client ||--|{ employee_employmenttype : has
+    employee_employmenttype{
+        employmenttype_id bigint_un_ai PK
+        employmenttype_code varchar(10)
+        employmenttype_name varchar(50)
+        employmenttype_description varchar(255)
+        employmenttype_client bigint_un_ai
+        employmenttype_token char(32)
+        employmenttype_datecreated datetime
+        employmenttype_datelastmodified datetime
     }
     sys_user||--|| man_employee : has
+    sys_client ||--|{ sys_user : has
     sys_user{
         user_id char(32) PK
         user_employee char(32) FK
@@ -130,30 +173,32 @@ erDiagram
     }
     sys_user||--|{ sys_useraccess : role
     sys_useraccess{
-    useraccess_id char(32) PK
-    useraccess_user char(32) FK
-    useraccess_module char(32) FK
-    useraccess_view tinyint
-    useraccess_add tinyint
-    useraccess_edit tinyint
-    useraccess_delete tinyint 
+        useraccess_id char(32) PK
+        useraccess_user char(32) FK
+        useraccess_module char(32) FK
+        useraccess_view tinyint
+        useraccess_add tinyint
+        useraccess_edit tinyint
+        useraccess_delete tinyint 
     }
     sys_module||--|{ sys_useraccess : has_access
+    sys_client ||--|{ sys_module : has
     sys_module{
-    module_id char(32) PK
-    module_modulegroup char(32) FK
-    module_code varchar(10)
-    module_name varchar(100)
-    module_description varchar(255)
-    module_appminimumver varchar(10)
-    module_ismaintenance tinyint
-    module_issystem tinyint
-    module_lockafter int
+        module_id char(32) PK
+        module_modulegroup char(32) FK
+        module_code varchar(10)
+        module_name varchar(100)
+        module_description varchar(255)
+        module_appminimumver varchar(10)
+        module_ismaintenance tinyint
+        module_issystem tinyint
+        module_lockafter int
     }
     sys_modulegroup||--|{ sys_module : has
+    sys_client ||--|{ sys_modulegroup : has
     sys_modulegroup{
-    modulegroup_id char(32) PK
-    modulegroup_name varchar(50)
-    modulegroup_description varchar(255)
+        modulegroup_id char(32) PK
+        modulegroup_name varchar(50)
+        modulegroup_description varchar(255)
     }
 ```
